@@ -123,10 +123,6 @@ Each document in the Cloud Firestore `perfumes` collection (mirrored in `src/dat
 }
 ```
 
-> **Tip:** `imagePrimary` and `imageHover` also support Firebase Storage object paths (e.g., `perfumes/velvet-amber.webp`), which `perfumeService.js` resolves automatically via `getDownloadURL()`.
-
----
-
 ## Getting Started
 
 ### 1. Install Dependencies
@@ -179,14 +175,3 @@ firebase deploy   # Deploy Hosting, Firestore rules, and Storage rules
 | `npm run build` | Build production bundle into `dist/` |
 | `npm run preview` | Locally serve the `dist/` production build |
 
----
-
-## Pushing to GitHub
-
-If this repository is not yet linked to a remote on GitHub:
-
-```bash
-git remote add origin https://github.com/<your-username>/<your-repo>.git
-git branch -M main
-git push -u origin main
-```
