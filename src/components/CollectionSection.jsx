@@ -3,10 +3,17 @@ import { fetchPerfumes } from '../services/perfumeService';
 import { PERFUME_CATEGORIES } from '../data/perfumes';
 import FragranceCard from './FragranceCard';
 
+const SORT_OPTIONS = [
+  { value: 'featured', label: 'Featured' },
+  { value: 'price-asc', label: 'Price: Low to High' },
+  { value: 'price-desc', label: 'Price: High to Low' },
+  { value: 'name-asc', label: 'Name: A–Z' },
+];
+
 /**
  * CollectionSection
- * Fetches perfumes via `perfumeService.fetchPerfumes()` (Firestore when configured,
- * mock catalog fallback otherwise) and provides category filtering.
+ * Fetches perfumes via `perfumeService.fetchPerfumes()` (Supabase when configured,
+ * mock catalog fallback otherwise) with category filtering and sorting.
  *
  * @param {object} props
  * @param {(perfume: object, quantity?: number) => void} props.onAddToBag
@@ -23,6 +30,7 @@ export default function CollectionSection({
   const [perfumes, setPerfumes] = useState([]);
   const [dataSource, setDataSource] = useState('mock-fallback');
   const [internalCategory, setInternalCategory] = useState('All');
+  const [sortBy, setSortBy] = useState('featured');
   const [isLoading, setIsLoading] = useState(true);
 
   const selectedCategory = controlledCategory ?? internalCategory;
@@ -47,10 +55,24 @@ export default function CollectionSection({
     };
   }, []);
 
-  const filteredPerfumes = useMemo(() => {
-    if (selectedCategory === 'All') return perfumes;
-    return perfumes.filter((item) => item.category === selectedCategory);
-  }, [perfumes, selectedCategory]);
+  const visiblePerfumes = useMemo(() => {
+    const filtered =
+      selectedCategory === 'All'
+        ? [...perfumes]
+        : perfumes.filter((item) => item.category === selectedCategory);
+
+    switch (sortBy) {
+      case 'price-asc':
+        return filtered.sort((a, b) => a.price - b.price);
+      case 'price-desc':
+        return filtered.sort((a, b) => b.price - a.price);
+      case 'name-asc':
+        return filtered.sort((a, b) => a.name.localeCompare(b.name));
+      case 'featured':
+      default:
+        return filtered.sort((a, b) => Number(b.featured) - Number(a.featured));
+    }
+  }, [perfumes, selectedCategory, sortBy]);
 
   return (
     <section id="collection" className="mx-auto max-w-6xl px-6 py-20 lg:px-8">
@@ -68,36 +90,59 @@ export default function CollectionSection({
         <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-muted">
           <span
             className={`h-2 w-2 rounded-full ${
-              dataSource === 'firestore' ? 'bg-emerald-600' : 'bg-neutral-400'
+              dataSource === 'supabase' ? 'bg-emerald-600' : 'bg-neutral-400'
             }`}
           />
           <span>
-            {dataSource === 'firestore'
-              ? 'Firestore Live Catalog'
-              : 'Mock Fallback Catalog'}
+            {dataSource === 'supabase'
+              ? 'Supabase Live Catalog'
+              : 'Local Preview Catalog'}
           </span>
         </div>
       </div>
 
-      {/* Category Filter Bar */}
-      <div className="mt-8 flex flex-wrap gap-2">
-        {PERFUME_CATEGORIES.map((category) => {
-          const active = selectedCategory === category;
-          return (
-            <button
-              key={category}
-              type="button"
-              onClick={() => setSelectedCategory(category)}
-              className={`px-4 py-2 text-xs font-medium uppercase tracking-[0.16em] transition-colors cursor-pointer ${
-                active
-                  ? 'bg-ink text-white'
-                  : 'bg-surface text-muted hover:bg-surface-hover hover:text-ink'
-              }`}
-            >
-              {category}
-            </button>
-          );
-        })}
+      {/* Category Filter Bar + Sort Selector */}
+      <div className="mt-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div className="flex flex-wrap gap-2">
+          {PERFUME_CATEGORIES.map((category) => {
+            const active = selectedCategory === category;
+            return (
+              <button
+                key={category}
+                type="button"
+                onClick={() => setSelectedCategory(category)}
+                className={`px-4 py-2 text-xs font-medium uppercase tracking-[0.16em] transition-colors cursor-pointer ${
+                  active
+                    ? 'bg-ink text-white'
+                    : 'bg-surface text-muted hover:bg-surface-hover hover:text-ink'
+                }`}
+              >
+                {category}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="flex items-center gap-3">
+          <label
+            htmlFor="catalog-sort"
+            className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted"
+          >
+            Sort
+          </label>
+          <select
+            id="catalog-sort"
+            value={sortBy}
+            onChange={(event) => setSortBy(event.target.value)}
+            className="border border-hairline bg-white px-3 py-2 text-xs font-medium uppercase tracking-[0.12em] text-ink focus:border-ink focus:outline-none cursor-pointer"
+          >
+            {SORT_OPTIONS.map((option) => (
+              <option key={option.value} value={option.value}>
+                {option.label}
+              </option>
+            ))}
+          </select>
+        </div>
       </div>
 
       {/* 3-Column Product Grid */}
@@ -113,7 +158,7 @@ export default function CollectionSection({
         </div>
       ) : (
         <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredPerfumes.map((perfume) => (
+          {visiblePerfumes.map((perfume) => (
             <FragranceCard
               key={perfume.id}
               fragrance={perfume}

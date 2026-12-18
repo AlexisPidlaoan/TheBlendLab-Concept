@@ -1,9 +1,8 @@
 import { useState } from 'react';
-import { submitPrivateListInquiry } from '../services/fragranceService';
-import { hostingConfig } from '../firebase';
+import { submitPrivateListInquiry } from '../services/perfumeService';
 
 /**
- * Footer with Private Client List signup wired to Firestore (`inquiries`).
+ * Footer with Private Client List signup wired to Supabase (`private_list_inquiries`).
  */
 export default function Footer() {
   const [email, setEmail] = useState('');
@@ -20,8 +19,8 @@ export default function Footer() {
       setStatus({
         type: 'success',
         message: result.persisted
-          ? 'Thank you. Your invitation request has been saved to Firestore.'
-          : 'Thank you. Preview recorded (connect .env to persist to Firestore).',
+          ? 'Thank you. Your invitation request has been saved.'
+          : 'Thank you. Preview recorded (connect .env to persist to Supabase).',
       });
     } catch (error) {
       setStatus({
@@ -85,11 +84,7 @@ export default function Footer() {
       <div className="border-t border-hairline">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-6 py-6 text-[11px] uppercase tracking-[0.16em] text-muted sm:flex-row sm:items-center lg:px-8">
           <span>&copy; {new Date().getFullYear()} The Blend Lab. All rights reserved.</span>
-          <span>
-            {hostingConfig.defaultHostUrl
-              ? `Hosted via Firebase (${hostingConfig.defaultHostUrl})`
-              : 'Firebase Hosting Ready (/dist)'}
-          </span>
+          <span>Small-Batch Haute Parfumerie</span>
         </div>
       </div>
     </footer>

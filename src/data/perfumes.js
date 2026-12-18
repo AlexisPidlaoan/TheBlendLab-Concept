@@ -1,9 +1,9 @@
 /**
- * Mock Perfume Catalog (Cloud Firestore "perfumes" Collection Mirror)
+ * Mock Perfume Catalog (Local Preview Fallback)
  * ---------------------------------------------------------------------------
- * Mirrors the exact document schema expected in the Firestore `perfumes`
- * collection. Used automatically by `perfumeService.js` when Firebase
- * environment variables are not yet configured or when the collection is empty.
+ * Mirrors the storefront card shape mapped from Supabase `perfumes` +
+ * `perfume_variants`. Used automatically by `perfumeService.js` when
+ * `VITE_SUPABASE_URL` or `VITE_SUPABASE_ANON_KEY` are absent.
  *
  * Schema per entry:
  * - id: string
