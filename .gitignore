@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Production build output (served by Firebase Hosting)
+dist/
+
+# Local environment secrets (never commit real API keys if restricted/private)
+.env
+.env.local
+.env.*.local
+
+# Firebase local cache & emulator logs
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+
+# Editor & OS files
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
