@@ -21,7 +21,7 @@ function buildOrderSummary(items, subtotal) {
       : 'To be confirmed upon delivery address';
 
   return [
-    "Hello Maison Sillage! I'd like to place an order:",
+    "Hello The Blend Lab! I'd like to place an order:",
     '',
     ...lines,
     '',

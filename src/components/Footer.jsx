@@ -32,11 +32,11 @@ export default function Footer() {
   }
 
   return (
-    <footer id="private-list" className="border-t border-hairline bg-surface">
+    <footer id="private-list" className="border-t border-hairline bg-ivory">
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-12 px-6 py-16 lg:grid-cols-12 lg:px-8">
         <div className="lg:col-span-5">
           <p className="font-serif text-2xl tracking-[0.18em] text-ink uppercase">
-            Maison Sillage
+            THE BLEND LAB
           </p>
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted">
             Receive dispatches on seasonal small-batch harvests, private salon
@@ -84,7 +84,7 @@ export default function Footer() {
 
       <div className="border-t border-hairline">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-6 py-6 text-[11px] uppercase tracking-[0.16em] text-muted sm:flex-row sm:items-center lg:px-8">
-          <span>&copy; {new Date().getFullYear()} Maison Sillage. All rights reserved.</span>
+          <span>&copy; {new Date().getFullYear()} The Blend Lab. All rights reserved.</span>
           <span>
             {hostingConfig.defaultHostUrl
               ? `Hosted via Firebase (${hostingConfig.defaultHostUrl})`

@@ -2,7 +2,7 @@ import { Plus } from 'lucide-react';
 
 /**
  * FragranceCard
- * Renders a single perfume document inside a soft neutral (#F5F5F5) card surface
+ * Renders a single perfume document inside a Cool Silver-Mist (#E6E9EC) card surface
  * with primary/hover bottle imagery, olfactory pyramid notes, and stock state.
  * Clicking the card opens the Product Detail Modal; clicking Add to Bag adds 1 unit directly.
  *

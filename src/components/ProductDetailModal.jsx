@@ -77,7 +77,7 @@ export default function ProductDetailModal({ perfume, onClose, onAddToBag }) {
           <X className="h-5 w-5" />
         </button>
 
-        {/* Left: Product Image (#F5F5F5 Surface) */}
+        {/* Left: Product Image (#E6E9EC Cool Silver-Mist Surface) */}
         <div className="flex items-center justify-center bg-surface p-8 md:col-span-5">
           <img
             src={imagePrimary}

@@ -27,7 +27,7 @@ export default function Hero() {
               Quiet Architecture in Botanical Scent.
             </h1>
             <p className="mt-5 text-sm leading-relaxed text-muted sm:text-base">
-              Small-batch extraits composed from rare absolutes for lingering skin sillage.
+              Small-batch extraits composed from rare absolutes for lingering skin presence.
             </p>
 
             <div className="mt-9">
@@ -42,12 +42,12 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Minimalist Flacon Showcase (#F5F5F5 Surface) */}
+          {/* Minimalist Flacon Showcase (#E6E9EC Cool Silver-Mist Surface) */}
           <div className="lg:col-span-6">
             <div className="aspect-[5/4] w-full overflow-hidden bg-surface p-8 sm:p-12">
               <img
                 src="/images/hero/atelier-bottle.svg"
-                alt="Maison Sillage signature extrait flacon"
+                alt="The Blend Lab signature extrait flacon"
                 className="h-full w-full object-contain"
               />
             </div>

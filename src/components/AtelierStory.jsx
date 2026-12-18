@@ -1,6 +1,6 @@
 /**
  * AtelierStory
- * Editorial three-pillar craftsmanship section using #F5F5F5 soft neutral cards.
+ * Editorial three-pillar craftsmanship section using #E6E9EC Cool Silver-Mist cards.
  */
 const PILLARS = [
   {

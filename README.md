@@ -1,6 +1,6 @@
-# Maison Sillage — Luxury Perfume Storefront MVP
+# The Blend Lab — Luxury Perfume Storefront MVP
 
-A minimalist, editorial luxury perfume storefront built with **Vite**, **React 19**, **Tailwind CSS v4**, and **Firebase** (Cloud Firestore, Cloud Storage, and Firebase Hosting). Designed to run out-of-the-box with a local mock catalog fallback and switch seamlessly to live Firestore data once environment variables are configured.
+A minimalist, editorial luxury perfume storefront built with **Vite**, **React 19**, **Tailwind CSS v4**, and **Firebase** (Cloud Firestore, Cloud Storage, and Firebase Hosting). Styled in a **Cool Architectural Mist & Obsidian** palette tailored to physical glass flacons, matte obsidian caps, soft ivory labels, and sheer silver-gray organza packaging.
 
 ---
 
@@ -8,7 +8,7 @@ A minimalist, editorial luxury perfume storefront built with **Vite**, **React 1
 
 - **Minimalist Editorial Layout**
   - Slim top announcement bar (`Free shipping on orders over ₱1,500`)
-  - Sticky navigation bar with `Home`, `Collection`, `About` links, centered wordmark, and live `Order Bag` item counter
+  - Sticky navigation bar with `Home`, `Collection`, `About` links, centered **THE BLEND LAB** wordmark, and live `Order Bag` item counter
   - Full-width editorial hero with smooth-scroll **Shop Collection** action
   - Interactive two-column editorial split (`For Her` / `For Him`) with hover zoom and click-to-filter catalog scrolling
 - **3-Column Perfume Catalog & Filtering**
@@ -37,16 +37,17 @@ A minimalist, editorial luxury perfume storefront built with **Vite**, **React 1
 
 ---
 
-## Design System
+## Design System (Cool Architectural Mist & Obsidian)
 
 | Token | Value | Usage |
 | :--- | :--- | :--- |
 | Canvas Background | `#FFFFFF` (`--color-canvas`) | Primary page background |
-| Card Surface | `#F5F5F5` (`--color-surface`) | Product cards, announcement strip, editorial panels |
-| Surface Hover | `#EBEBEB` (`--color-surface-hover`) | Subtle card hover state |
-| Primary Ink | `#171717` (`--color-ink`) | Headings, primary buttons, key labels |
-| Muted Ink | `#737373` (`--color-muted`) | Secondary metadata and descriptions |
-| Hairline Border | `#E5E5E5` (`--color-hairline`) | Section dividers and form outlines |
+| Soft Ivory | `#F7F6F2` (`--color-ivory`) | Subtle section dividers and bottle-label accents |
+| Cool Silver-Mist | `#E6E9EC` (`--color-surface`) | Product cards, hero image container, editorial panels |
+| Surface Hover | `#DCE0E5` (`--color-surface-hover`) | Subtle cool mist card hover state |
+| Matte Obsidian | `#1A1A1A` (`--color-ink`) | Serif headings, navigation links, primary CTA buttons |
+| Cool Slate Gray | `#7D858D` (`--color-muted`) | Eyebrow tags, secondary labels, subtle metadata |
+| Light Border | `#D5DAE0` (`--color-hairline`) | Section dividers and form outlines |
 | Editorial Serif | `Cormorant Garamond` | Display headlines and product titles |
 | Clean Sans-Serif | `Inter` | Body copy, navigation, UI controls |
 

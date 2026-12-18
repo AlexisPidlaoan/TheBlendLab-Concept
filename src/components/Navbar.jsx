@@ -40,7 +40,7 @@ export default function Navbar({ bagCount, onOpenBag }) {
           href="#home"
           className="font-serif text-xl font-medium tracking-[0.22em] text-ink uppercase"
         >
-          Maison Sillage
+          THE BLEND LAB
         </a>
 
         {/* Order Bag Button */}
