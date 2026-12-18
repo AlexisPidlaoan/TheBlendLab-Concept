@@ -3,13 +3,14 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
 /**
- * Vite configuration for the luxury perfume storefront MVP.
- * - Uses @vitejs/plugin-react for fast JSX refresh.
- * - Uses @tailwindcss/vite (Tailwind CSS v4) for utility styling and design tokens.
- * - Outputs production builds to /dist, matching firebase.json Hosting config.
+ * Vite configuration for The Blend Lab luxury perfume storefront MVP.
+ * - Exposes both `VITE_` and `NEXT_PUBLIC_` env prefixes so Supabase keys
+ *   work seamlessly across local Vite `.env` and Vercel dashboards.
+ * - Outputs production builds to /dist.
  */
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  envPrefix: ['VITE_', 'NEXT_PUBLIC_'],
   build: {
     outDir: 'dist',
     sourcemap: false,
