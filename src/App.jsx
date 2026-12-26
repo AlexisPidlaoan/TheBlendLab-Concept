@@ -25,7 +25,7 @@ export default function App() {
     [bagItems]
   );
 
-  function handleAddToBag(fragrance, quantity = 1) {
+  function handleAddToBag(fragrance, quantity = 1, { openBag = false } = {}) {
     if (!fragrance?.inStock) return;
 
     setBagItems((prev) => {
