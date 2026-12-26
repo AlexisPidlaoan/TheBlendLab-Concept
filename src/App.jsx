@@ -39,7 +39,6 @@ export default function App() {
       }
       return [...prev, { ...fragrance, quantity }];
     });
-    setIsBagOpen(true);
   }
 
   function handleUpdateQuantity(id, delta) {
